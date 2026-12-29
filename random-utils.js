@@ -561,12 +561,6 @@ export function randomSample (array, count) {
 
   return sampled
 }
-/*
-• Byte & Buffer Operations: randomBytes(), randomFill(), and randomFillSync() (automatically supporting sizes > 64 KB).
-• High-Precision Random Numbers: random() (53-bit float) and randomInt() (unbiased integer, free from modulo bias).
-• Identifiers & Bidirectional Conversions: randomUUID() (RFC 4122 v4), bytesToHex() / hexToBytes(), and bytesToBase64() / base64ToBytes() (standard & URL-safe).
-• Array Utilities: randomChoice(), shuffle() (immutable Fisher-Yates), and randomSample() (partial Fisher-Yates without duplicates).
-*/
 
 var ALPHANUMERIC_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
 
@@ -664,3 +658,11 @@ export function nanoid (size) {
   }
   return id
 }
+
+/*
+• Byte & Buffer Operations: randomBytes(), randomFill(), and randomFillSync() (automatically supporting sizes > 64 KB).
+• High-Precision Random Numbers: random() (53-bit float) and randomInt() (unbiased integer, free from modulo bias).
+• Identifiers & Bidirectional Conversions: randomUUID() (RFC 4122 v4), bytesToHex() / hexToBytes(), and bytesToBase64() / base64ToBytes() (standard & URL-safe).
+• Array Utilities: randomChoice(), shuffle() (immutable Fisher-Yates), and randomSample() (partial Fisher-Yates without duplicates).
+*/
+
