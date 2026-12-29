@@ -162,6 +162,7 @@ console.log(nanoid(10))                     // 10 URL-safe characters
 ```text
 ├── random-utils.js         # Main module (with JSDoc documentation)
 ├── random-utils.html       # Interactive demo page (open the browser Console)
+├── random-utils.test.html  # 53 independent unit tests with no dependencies (browser)
 ├── random-utils.test.js    # 53 independent unit tests with no dependencies
 └── README.md               # Usage documentation
 ```
