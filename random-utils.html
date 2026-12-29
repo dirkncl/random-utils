@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Example of using random-utils.js</title>
+</head>
+<body>
+  <p>Open the Developer Tools Console (<code>F12</code>) to view all output.</p>
+
+  <script type="module">
+    import {
+      randomBytes,
+      randomFill,
+      randomFillSync,
+      random,
+      randomInt,
+      randomUUID,
+      bytesToHex,
+      hexToBytes,
+      bytesToBase64,
+      base64ToBytes,
+      randomChoice,
+      shuffle,
+      randomSample,
+      randomString,
+      nanoid
+    } from './random-utils.js'
+
+    // 1. randomBytes (Synchronous)
+    const syncBytes = randomBytes(16)
+    console.log('1. Sync bytes (16B):', syncBytes)
+
+    // Automatic chunking test > 65,536 bytes
+    const largeBytes = randomBytes(100000)
+    console.log('   Large buffer length:', largeBytes.byteLength)
+
+    // 2. randomBytes (Asynchronous with a callback)
+    randomBytes(32, (err, asyncBytes) => {
+      if (err) throw err
+      console.log('2. Async 256-bit key (32B):', asyncBytes)
+    })
+
+    // 3. randomFillSync (Fills a buffer in-place, partially)
+    const packet = new Uint8Array(12)
+    packet.set([0xAA, 0xBB, 0xCC, 0xDD], 0) // Header remains 4 bytes
+    randomFillSync(packet, 4, 8)            // Randomize the remaining 8-byte payload
+    console.log('3. Packet (header + random payload):', packet)
+
+    // 4. randomFill (Asynchronous in-place fill)
+    const asyncBuffer = new Uint8Array(8)
+    randomFill(asyncBuffer, (err, filledBuf) => {
+      if (err) throw err
+      console.log('4. Async filled buffer (8B):', filledBuf)
+    })
+
+    // 5. random (53-bit precision floating-point)
+    console.log('5. Float [0, 1]:', random())
+    console.log('   Float [0, 100]:', random(100))
+    console.log('   Float [10, 20]:', random(10, 20))
+
+    // 6. randomInt (Unbiased integer, free from modulo bias, in the interval [min, max))
+    console.log('6. Roll the dice [1, 7]:', randomInt(1, 7))
+    console.log('   Integer [0, 100]:', randomInt(100))
+    console.log('   Negative integers [-50, 50]:', randomInt(-50, 50))
+
+    // 7. randomUUID (RFC 4122 version 4)
+    console.log('7. UUID v4:', randomUUID())
+
+    // 8. bytesToHex & hexToBytes (Two-way conversion)
+    const rawHexBytes = randomBytes(16)
+    const tokenHex = bytesToHex(rawHexBytes)
+    const restoredFromHex = hexToBytes(tokenHex)
+    console.log('8. Hex Token:', tokenHex)
+    console.log('   Hex -> Back to bytes:', restoredFromHex)
+
+    // 9. bytesToBase64 & base64ToBytes (Standar & URL-safe)
+    const rawKey = randomBytes(24)
+    const b64Standard = bytesToBase64(rawKey)
+    const b64Url = bytesToBase64(rawKey, true)
+    const restoredFromB64 = base64ToBytes(b64Url)
+    console.log('9. Standard Base64:', b64Standard)
+    console.log('   Base64URL:', b64Url)
+    console.log('   Base64URL -> Back to bytes:', restoredFromB64)
+
+    // 10. randomChoice, shuffle, & randomSample (Utilitas Array)
+    const participant = ['Bryan', 'Stanley', 'Tracy', 'Virginia', 'Richard', 'Henry ']
+    console.log('10. Random winner (randomChoice):', randomChoice(participant))
+    console.log('    Random order (shuffle):', shuffle(participant))
+    console.log('    3 selected committee members (randomSample):', randomSample(participant, 3))
+    console.log('    The original array remains intact:', participant)
+
+    // 11. randomString & nanoid (Custom Token & ID)
+    console.log('11. Alphanumeric token (16 chars):', randomString())
+    console.log('    6-digit OTP code:', randomString(6, '0123456789'))
+    console.log('    Special voucher code:', randomString(8, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'))
+    console.log('    Default NanoID (21 chars):', nanoid())
+    console.log('    Short NanoID (10 chars):', nanoid(10))
+  </script>
+</body>
+</html>
